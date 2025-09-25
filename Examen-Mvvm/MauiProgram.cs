@@ -1,0 +1,30 @@
+﻿using Microsoft.Extensions.Logging;
+using Examen_Mvvm.Views;
+using Examen_Mvvm.ViewModels;
+using Examen_Mvvm.Services;
+
+namespace Examen_Mvvm;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
+#if DEBUG
+        builder.Logging.AddDebug();
+#endif
+        builder.Services.AddSingleton<IDialogService, DialogService>();
+        builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<MainPage>();
+
+        return builder.Build();
+    }
+}

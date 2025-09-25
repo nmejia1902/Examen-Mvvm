@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="Examen_Mvvm.Views.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Calculadora de Descuentos"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PageBackgroundColor">#F5F5F5</Color>
+            <Color x:Key="PrimaryColor">#212121</Color>
+            <Color x:Key="SecondaryColor">#212121</Color>
+
+            <Style TargetType="Label">
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="TextColor" Value="#333333"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="PlaceholderColor" Value="#999999"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="Margin" Value="0,5"/>
+
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="Padding" Value="20,10"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="CornerRadius" Value="8"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <Label Text="Calculadora de Descuentos" 
+                   FontSize="24" 
+                   TextColor="{StaticResource PrimaryColor}"
+                   HorizontalOptions="Center" 
+                   FontAttributes="Bold"
+                   Margin="0,0,0,20"/>
+
+            <Frame BackgroundColor="White" CornerRadius="10" Padding="15">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Ingrese los valores de los productos:" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryColor}"/>
+
+                    <Grid ColumnDefinitions="Auto,1*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+                        <Label Text="Producto 1:" Grid.Row="0" Grid.Column="0"/>
+                        <Entry x:Name="EntryProduct1" 
+                               Text="{Binding Product1}"
+                               Placeholder="0.00"
+                               Keyboard="Numeric"
+                               Grid.Row="0" Grid.Column="1"/>
+
+                        <Label Text="Producto 2:" Grid.Row="1" Grid.Column="0"/>
+                        <Entry x:Name="EntryProduct2" 
+                               Text="{Binding Product2}"
+                               Placeholder="0.00"
+                               Keyboard="Numeric"
+                               Grid.Row="1" Grid.Column="1"/>
+
+                        <Label Text="Producto 3:" Grid.Row="2" Grid.Column="0"/>
+                        <Entry x:Name="EntryProduct3" 
+                               Text="{Binding Product3}"
+                               Placeholder="0.00"
+                               Keyboard="Numeric"
+                               Grid.Row="2" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame BackgroundColor="White" CornerRadius="10" Padding="15">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Resultados:" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryColor}"/>
+
+                    <Grid ColumnDefinitions="Auto,1*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+                        <Label Text="Subtotal:" Grid.Row="0" Grid.Column="0"/>
+                        <Entry Text="{Binding Subtotal, StringFormat='L{0:F2}'}"
+                               IsReadOnly="True"
+                               BackgroundColor="#F8F9FA"
+                               Grid.Row="0" Grid.Column="1"/>
+
+                        <Label Text="Descuento:" Grid.Row="1" Grid.Column="0"/>
+                        <Entry Text="{Binding DiscountPercentage, StringFormat='{0}%'}"
+                               IsReadOnly="True"
+                               BackgroundColor="#F8F9FA"
+                               Grid.Row="1" Grid.Column="1"/>
+
+                        <Label Text="Total a Pagar:" Grid.Row="2" Grid.Column="0"/>
+                        <Entry Text="{Binding TotalAmount, StringFormat='L{0:F2}'}"
+                               IsReadOnly="True"
+                               BackgroundColor="#E8F5E8"
+                               TextColor="#2E7D32"
+                               FontAttributes="Bold"
+                               Grid.Row="2" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="CALCULAR" 
+                        Command="{Binding CalculateCommand}"
+                        BackgroundColor="#424242"
+                        Grid.Column="0"/>
+
+                <Button Text="BORRAR" 
+                        Command="{Binding ClearCommand}"
+                        BackgroundColor="#424242"
+                        Grid.Column="1"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
